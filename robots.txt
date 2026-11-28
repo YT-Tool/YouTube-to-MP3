@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yt-tool.github.io/YouTube-to-MP3/sitemap.xml
