@@ -3,7 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YouTube to MP3 Converter – Free High-Quality 320kbps Audio</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<!-- Primary SEO Meta Tags -->
+<title>Tube2MP3 – Free YouTube to MP3 Converter (320kbps High-Quality Audio)</title>
+<meta name="description" content="Convert YouTube videos, Shorts, and youtu.be links to high-quality 320kbps MP3 audio online for free. Supports single and batch conversion, instant audio previews, and local history.">
+<meta name="keywords" content="youtube to mp3, yt to mp3 converter, youtube to mp3 320kbps, free mp3 converter, batch youtube to mp3, convert youtube video to audio, youtu.be to mp3">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="googlebot" content="index, follow">
+<meta name="author" content="Tube2MP3">
+<meta name="theme-color" content="#06070D">
+<link rel="canonical" href="https://example.com/">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://example.com/">
+<meta property="og:site_name" content="Tube2MP3">
+<meta property="og:title" content="Tube2MP3 – Free YouTube to MP3 Converter (320kbps)">
+<meta property="og:description" content="Fast browser-based YouTube to MP3 converter with batch mode, instant audio preview, and local conversion history.">
+<meta property="og:image" content="https://example.com/og-image.png">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://example.com/">
+<meta name="twitter:title" content="Tube2MP3 – Free YouTube to MP3 Converter (320kbps)">
+<meta name="twitter:description" content="Convert YouTube videos and Shorts to MP3 audio fast with batch support and built-in previews.">
+<meta name="twitter:image" content="https://example.com/og-image.png">
+
+<!-- Structured Data (JSON-LD) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Tube2MP3",
+  "url": "https://example.com/",
+  "description": "Free online YouTube to MP3 converter supporting single and batch audio extraction, preview playback, and local history.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript. Compatible with modern web browsers.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
 <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -303,7 +348,7 @@ body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-event
 <div class="grain"></div>
 
 <!-- ===================== NAVBAR ===================== -->
-<nav class="navbar">
+<nav class="navbar" aria-label="Primary Navigation">
     <div class="nav-inner">
         <a href="#" class="brand">
             <div class="brand-icon"><i class="fas fa-music"></i></div>
@@ -351,7 +396,7 @@ body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-event
     </header>
 
     <!-- ===================== CONVERTER ===================== -->
-    <section id="converter" class="converter-wrap">
+    <section id="converter" class="converter-wrap" aria-label="YouTube to MP3 Converter">
         <div class="converter-card">
             <!-- Tabs -->
             <div class="mode-tabs">
@@ -365,9 +410,9 @@ body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-event
                     <div class="url-input-wrap">
                         <i class="fas fa-link"></i>
                         <input type="text" class="url-input" id="ytUrl" placeholder="Paste any YouTube URL — video, shorts, or youtu.be link..." spellcheck="false" autocomplete="off">
-                        <button class="paste-btn" id="pasteBtn"><i class="fas fa-paste"></i> Paste</button>
+                        <button class="paste-btn" id="pasteBtn" type="button"><i class="fas fa-paste"></i> Paste</button>
                     </div>
-                    <button class="convert-btn" id="convertBtn"><i class="fas fa-download"></i> Convert</button>
+                    <button class="convert-btn" id="convertBtn" type="button"><i class="fas fa-download"></i> Convert</button>
                 </div>
             </div>
 
@@ -375,7 +420,7 @@ body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-event
             <div id="mode-batch" style="display:none;">
                 <textarea class="batch-textarea" id="batchUrls" placeholder="Paste multiple YouTube URLs, one per line&#10;https://youtu.be/VIDEO_ID_1&#10;https://youtu.be/VIDEO_ID_2&#10;https://youtu.be/VIDEO_ID_3"></textarea>
                 <div style="margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-                    <button class="convert-btn" id="batchConvertBtn"><i class="fas fa-download"></i> Convert All</button>
+                    <button class="convert-btn" id="batchConvertBtn" type="button"><i class="fas fa-download"></i> Convert All</button>
                     <div class="chip active" style="align-self: center;"><i class="fas fa-info-circle"></i> Sequential processing</div>
                 </div>
             </div>
@@ -408,15 +453,15 @@ body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-event
 
             <!-- Preview card -->
             <div class="preview-card" id="previewCard">
-                <img class="preview-thumb" id="previewThumb" alt="thumbnail">
+                <img class="preview-thumb" id="previewThumb" alt="Video thumbnail preview">
                 <div class="preview-info">
                     <div class="preview-title" id="previewTitle">Video title</div>
                     <div class="preview-meta" id="previewMeta"></div>
                 </div>
                 <div class="preview-actions">
                     <a href="#" class="action-btn primary" id="downloadBtn" target="_blank" rel="noopener"><i class="fas fa-download"></i> Download</a>
-                    <button class="action-btn" id="copyLinkBtn"><i class="fas fa-copy"></i> Copy</button>
-                    <button class="action-btn" id="shareBtn"><i class="fas fa-share-alt"></i> Share</button>
+                    <button class="action-btn" id="copyLinkBtn" type="button"><i class="fas fa-copy"></i> Copy</button>
+                    <button class="action-btn" id="shareBtn" type="button"><i class="fas fa-share-alt"></i> Share</button>
                 </div>
                 <div class="preview-audio" id="previewAudioWrap" style="display:none;">
                     <audio id="previewAudio" controls preload="none"></audio>
@@ -425,8 +470,39 @@ body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-event
         </div>
     </section>
 
+    <!-- ===================== FEATURES ===================== -->
+    <section id="features" class="section" aria-label="Core Features">
+        <div class="section-head">
+            <div class="section-tag">Why Tube2MP3</div>
+            <h2 class="section-title">Built for Speed &amp; Privacy</h2>
+            <p class="section-sub">Everything runs smoothly in your browser with local history and instant previews.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                <div class="feature-title">Fast Extraction</div>
+                <div class="feature-desc">Paste standard watch links, Shorts, or <code>youtu.be</code> URLs and extract MP3 audio with live progress tracking.</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-layer-group"></i></div>
+                <div class="feature-title">Batch Queue</div>
+                <div class="feature-desc">Queue multiple YouTube links line by line and convert them sequentially without losing track of results.</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-headphones"></i></div>
+                <div class="feature-title">Instant Audio Preview</div>
+                <div class="feature-desc">Listen directly in the browser, verify file metadata, and copy or share links in one click.</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <div class="feature-title">Local-Only History</div>
+                <div class="feature-desc">Your conversion log lives in browser <code>localStorage</code>—search, sort, or clear it anytime.</div>
+            </div>
+        </div>
+    </section>
+
     <!-- ===================== HISTORY ===================== -->
-    <section id="history" class="section">
+    <section id="history" class="section" aria-label="Conversion History">
         <div class="section-head">
             <div class="section-tag">Your Library</div>
             <h2 class="section-title">Conversion History</h2>
@@ -438,13 +514,13 @@ body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-event
                 <i class="fas fa-search"></i>
                 <input type="text" id="historySearch" placeholder="Search by title or video ID...">
             </div>
-            <select class="control-select" id="historySort">
+            <select class="control-select" id="historySort" aria-label="Sort history">
                 <option value="newest">Newest first</option>
                 <option value="oldest">Oldest first</option>
                 <option value="az">Title A → Z</option>
                 <option value="za">Title Z → A</option>
             </select>
-            <button class="control-btn" id="clearHistoryBtn"><i class="fas fa-trash"></i> Clear All</button>
+            <button class="control-btn" id="clearHistoryBtn" type="button"><i class="fas fa-trash"></i> Clear All</button>
         </div>
 
         <div class="history-list" id="historyList">
@@ -462,7 +538,7 @@ body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-event
     </div>
 
     <!-- ===================== HIGH-RETENTION SEO ARCHITECTURE ===================== -->
-    <section id="guide" class="seo-section">
+    <section id="guide" class="seo-section" aria-label="YouTube to MP3 Guide">
         <div class="section-head">
             <div class="section-tag">The Ultimate Guide</div>
             <h2 class="section-title">Mastering YouTube to MP3 Conversion</h2>
@@ -476,7 +552,7 @@ body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-event
 
             <h2>Why Choose YouTube 2 MP3 Over Other Converters?</h2>
             <p>The internet is flooded with free YouTube converters, but the vast majority are compromised. They are often plagued by aggressive pop-up advertisements, hidden malware, forced redirects, or severe speed throttling that forces you to pay for a "premium" tier just to download a three-minute song. We built YouTube 2 MP3 to disrupt that ecosystem.</p>
-            
+
             <p>Our platform is built on three core pillars: <strong>Speed, Security, and Simplicity.</strong> We utilize the highly optimized youtube-mp36 API, which is engineered to bypass the bot-detection mechanisms that frequently block open-source tools. This means you get instant, reliable conversions without the technical headaches of setting up a local server or dealing with IP bans. Furthermore, our interface is entirely client-side. We do not require you to create an account, we do not track your IP address, and we do not store your conversion history on our servers. Your privacy is absolute.</p>
 
             <div class="seo-highlight">
@@ -485,18 +561,18 @@ body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-event
 
             <h2>The Science of Audio: Understanding Bitrates and Formats</h2>
             <p>When converting a video to audio, the most critical factor to consider is the <strong>bitrate</strong>. Bitrate refers to the amount of data processed over a given period, usually measured in kilobits per second (kbps). It is the single most significant determinant of audio quality.</p>
-            
+
             <h3>What Does 320kbps Actually Mean?</h3>
             <p>MP3 files are compressed using a lossy algorithm. This means that to reduce file size, the algorithm removes audio frequencies that the human ear is theoretically incapable of hearing. A 320kbps MP3 is considered the gold standard for lossy compression. It retains the vast majority of the original audio data, making it virtually indistinguishable from a CD or a lossless FLAC file to the average listener, even on high-end audiophile equipment.</p>
 
-            <p>It is important to note that the youtube-mp36 API relies on YouTube's own source audio. YouTube typically serves its audio streams using the Opus codec at 128kbps, or AAC at 128kbps. When you request a 320kbps conversion, the engine is "upscaling" or transcoding that 128kbps source. While the resulting file will carry a 320kbps bitrate container, it cannot magically recreate the high-frequency data that was lost during YouTube's initial compression. Therefore, we always recommend converting at the highest available setting to prevent *additional* generation loss during the extraction process.</p>
+            <p>It is important to note that the youtube-mp36 API relies on YouTube's own source audio. YouTube typically serves its audio streams using the Opus codec at 128kbps, or AAC at 128kbps. When you request a 320kbps conversion, the engine is "upscaling" or transcoding that 128kbps source. While the resulting file will carry a 320kbps bitrate container, it cannot magically recreate the high-frequency data that was lost during YouTube's initial compression. Therefore, we always recommend converting at the highest available setting to prevent <em>additional</em> generation loss during the extraction process.</p>
 
             <h3>The Death of Headphone Jacks and the Rise of MP3</h3>
             <p>Despite the emergence of newer formats like AAC, OGG, and Opus, the MP3 format remains king for one simple reason: universal compatibility. Whether you are using a vintage car stereo, an old Android device, a modern iPhone, or a dedicated high-res digital audio player, the MP3 format is guaranteed to work. It is the lingua franca of digital audio. Our platform is committed to providing the highest quality MP3s so you can carry your favorite lectures, lo-fi beats, or white noise tracks with you anywhere, regardless of your hardware ecosystem.</p>
 
             <h2>How to Use YouTube 2 MP3: A Step-by-Step Walkthrough</h2>
             <p>We have engineered our user interface to be completely frictionless. You do not need to read a manual to use the site, but for power users looking to maximize efficiency, here is the optimal workflow.</p>
-            
+
             <h3>Step 1: Sourcing the URL</h3>
             <p>Navigate to YouTube and locate the video you wish to convert. You can copy the URL directly from the browser's address bar, or use the "Share" button on the mobile app. Our system is smart enough to handle almost any URL format, including:</p>
             <ul>
@@ -520,7 +596,7 @@ body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-event
             </ul>
 
             <h2>Privacy, Security, and the Adsterra Ecosystem</h2>
-            <p>We live in an era of pervasive digital surveillance. Many free online tools monetize user data by tracking behavior, selling email addresses, or injecting malicious scripts into their pages. YouTube 2 MP3 takes a radically different approach. </p>
+            <p>We live in an era of pervasive digital surveillance. Many free online tools monetize user data by tracking behavior, selling email addresses, or injecting malicious scripts into their pages. YouTube 2 MP3 takes a radically different approach.</p>
 
             <p>First, <strong>we do not use a database.</strong> Your conversion history is stored entirely within your browser's <code>localStorage</code>. This means the data never leaves your device. If you clear your browser cache, your history is gone forever. We do not have access to it, and we cannot recover it. This is a deliberate design choice to ensure absolute privacy.</p>
 
@@ -541,8 +617,8 @@ body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-event
             <p>Ensure you are pasting a valid, public YouTube link. If you are using a mobile browser, make sure you copied the entire URL, including the <code>https://</code> prefix. Shortened links from third-party apps (like <code>bit.ly</code> or <code>t.co</code>) will not work; you must use the original YouTube URL.</p>
 
             <h2>Legal and Copyright Considerations</h2>
-            <p>It is crucial to understand the legal landscape surrounding media conversion. This tool is provided for educational and personal use. Downloading copyrighted material without the express permission of the rights holder may violate copyright law in your jurisdiction. </p>
-            
+            <p>It is crucial to understand the legal landscape surrounding media conversion. This tool is provided for educational and personal use. Downloading copyrighted material without the express permission of the rights holder may violate copyright law in your jurisdiction.</p>
+
             <p>However, there are many legitimate uses for this tool:</p>
             <ul>
                 <li>Downloading your own original uploads.</li>
@@ -553,8 +629,8 @@ body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-event
             <p>YouTube 2 MP3 does not host any copyrighted material on its servers. We merely facilitate the connection between your browser and the public CDN links provided by YouTube's infrastructure. We strongly advise all users to respect the intellectual property rights of creators and adhere to YouTube's Terms of Service.</p>
 
             <h2>The Future of YouTube 2 MP3</h2>
-            <p>We are constantly iterating on this platform. Our roadmap includes exploring alternative API providers to increase reliability, implementing support for additional formats like MP4 and M4A, and developing a browser extension that allows for one-click conversions without leaving the YouTube interface. </p>
-            
+            <p>We are constantly iterating on this platform. Our roadmap includes exploring alternative API providers to increase reliability, implementing support for additional formats like MP4 and M4A, and developing a browser extension that allows for one-click conversions without leaving the YouTube interface.</p>
+
             <p>For now, enjoy the fastest, cleanest, and most privacy-focused YouTube to MP3 converter on the web. Bookmark this page, save your favorite tracks, and keep your audio library perfectly curated. If you encounter any bugs or have feature requests, the feedback is invaluable as we continue to refine the ultimate audio extraction architecture.</p>
         </article>
     </section>
@@ -586,6 +662,8 @@ body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-event
 /* ============================================================
    1. CONFIG
    ============================================================ */
+// NOTE: For production security, consider routing API calls through a backend/serverless
+// function so your RapidAPI key is not exposed in client-side source code.
 const RAPIDAPI_KEY  = '162790c249msh52226cb0b30bad3p1b6dd9jsnbcd022714448';
 const RAPIDAPI_HOST = 'youtube-mp36.p.rapidapi.com';
 const API_BASE      = `https://${RAPIDAPI_HOST}`;
